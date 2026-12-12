@@ -17,11 +17,12 @@ GitOps, observability, incident response, and infrastructure that's cheap to run
 
 nabeem@sre:~$ cat now.md
 Staff SRE @ Zscaler — building and scaling the bare-metal fleet behind a global
-cloud-security platform.
+cloud-security platform, plus an internal portal that turns cluster provisioning,
+upgrades and expansion into one-click Ansible runs.
 
 nabeem@sre:~$ cat learning.md
-Diving into AI infrastructure — GPU scheduling, and the architecture behind training
-and serving models at scale.
+Built the MLOps platform below end to end. Now deep in the inference side — how large
+models are actually served, cached across a fleet, and packed onto GPUs.
 
 nabeem@sre:~$ cat fun-fact.txt
 An athlete and fitness enthusiast at heart; a computer science engineer by profession.
@@ -33,6 +34,7 @@ An athlete and fitness enthusiast at heart; a computer science engineer by profe
 |---|---|
 | **[Bare Metal K8s](https://github.com/Beem0807/bare-metal-k8s)** · [case study ↗](https://nabeem.com/projects/bare-metal-k8s) | Netboot blank machines into a **k3s** cluster in one command — under **UEFI Secure Boot with keys I mint myself**. My own PK/KEK/db sign the whole `shim → GRUB → kernel` chain: DHCP → UEFI HTTP Boot → autoinstall → Ansible → k3s. |
 | **[EKS GitOps Platform](https://github.com/Beem0807/eks-gitops-platform)** · [case study ↗](https://nabeem.com/projects/eks-gitops-platform) | A production-style Amazon **EKS** platform — Terraform + ArgoCD App-of-Apps + Karpenter + full observability, backup, and Kyverno policy across ~30 components, all reconciled from one repo. |
+| **[MLOps Platform](https://github.com/Beem0807/mlops-platform)** · [case study ↗](https://nabeem.com/projects/mlops-platform) | An end-to-end **MLOps platform** built on top of the EKS platform — **DVC**-versioned datasets, **Kubeflow** training pipelines, an **MLflow** registry, **KServe** serving behind TLS, and **Evidently** drift detection wired into Prometheus alerts and Grafana dashboards. |
 | **[Namespace Bootstrap Operator](https://github.com/Beem0807/namespace-bootstrap-operator)** · [case study ↗](https://nabeem.com/projects/namespace-bootstrap-operator) | A Kubernetes **operator** that turns one `NamespaceProfile` resource into a governed namespace — **ResourceQuota, LimitRange, NetworkPolicies and Pod Security** labels — then keeps it that way, correcting drift on a watch event or refusing it outright at admission. Go, Kubebuilder, CEL, server-side apply. |
 | **[Reach](https://github.com/Beem0807/reach)** · [case study ↗](https://nabeem.com/projects/reach) | Give AI agents **policy-controlled** access to every machine you own — without SSH, VPNs, or open ports. Go, MCP, zero-trust, approval workflows. |
 
@@ -51,7 +53,7 @@ The tooling I reach for to build, secure, and operate systems at scale.
 ![Helm](https://img.shields.io/badge/Helm-0F1689?logo=helm&logoColor=white)
 ![Istio](https://img.shields.io/badge/Istio-466BB0?logo=istio&logoColor=white)
 ![Karpenter](https://img.shields.io/badge/Karpenter-232F3E)
-![Cilium](https://img.shields.io/badge/Cilium-F8C517?logo=cilium&logoColor=black)
+![Calico](https://img.shields.io/badge/Calico-F26A2E)
 
 **IaC &amp; CI/CD** &nbsp;
 ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?logo=terraform&logoColor=white)
@@ -69,19 +71,35 @@ The tooling I reach for to build, secure, and operate systems at scale.
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?logo=opentelemetry&logoColor=white)
 ![Thanos](https://img.shields.io/badge/Thanos-6D43A6)
 
+**MLOps &amp; ML Platform** &nbsp;
+![Kubeflow Pipelines](https://img.shields.io/badge/Kubeflow%20Pipelines-014BD1)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?logo=mlflow&logoColor=white)
+![KServe](https://img.shields.io/badge/KServe-326CE5)
+![DVC](https://img.shields.io/badge/DVC-13ADC7?logo=dvc&logoColor=white)
+![Evidently](https://img.shields.io/badge/Evidently-D4482A)
+
+**AI Infrastructure &amp; GPU** &nbsp;
+![vLLM](https://img.shields.io/badge/vLLM-5A86E0?logo=vllm&logoColor=white)
+![SGLang](https://img.shields.io/badge/SGLang-A83000)
+![llm-d](https://img.shields.io/badge/llm--d-783078)
+![LMCache](https://img.shields.io/badge/LMCache-F07830)
+![Mooncake](https://img.shields.io/badge/Mooncake-111111)
+![NVIDIA Dynamo](https://img.shields.io/badge/NVIDIA%20Dynamo-76B900?logo=nvidia&logoColor=white)
+![MIG](https://img.shields.io/badge/MIG-76B900?logo=nvidia&logoColor=white)
+![Kueue](https://img.shields.io/badge/Kueue-326CE5)
+![Volcano](https://img.shields.io/badge/Volcano-EB301A)
+
 **Security** &nbsp;
 ![Trivy](https://img.shields.io/badge/Trivy-1904DA)
+![Checkov](https://img.shields.io/badge/Checkov-6D28D9)
 ![Kyverno](https://img.shields.io/badge/Kyverno-1E73C3)
-![OPA](https://img.shields.io/badge/OPA-7D9199?logo=openpolicyagent&logoColor=white)
 ![Vault](https://img.shields.io/badge/Vault-000000?logo=vault&logoColor=white)
-![Falco](https://img.shields.io/badge/Falco-00AEC7)
 
 **Languages &amp; tooling** &nbsp;
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?logo=nginx&logoColor=white)
 
 ## `ls -l certs/`
