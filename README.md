@@ -20,10 +20,6 @@ Staff SRE @ Zscaler — building and scaling the bare-metal fleet behind a globa
 cloud-security platform, plus an internal portal that turns cluster provisioning,
 upgrades and expansion into one-click Ansible runs.
 
-nabeem@sre:~$ cat learning.md
-Built the MLOps platform below end to end. Now deep in the inference side — how large
-models are actually served, cached across a fleet, and packed onto GPUs.
-
 nabeem@sre:~$ cat fun-fact.txt
 An athlete and fitness enthusiast at heart; a computer science engineer by profession.
 ```
@@ -32,11 +28,12 @@ An athlete and fitness enthusiast at heart; a computer science engineer by profe
 
 | Project | What it is |
 |---|---|
-| **[Bare Metal K8s](https://github.com/Beem0807/bare-metal-k8s)** · [case study ↗](https://nabeem.com/projects/bare-metal-k8s) | Netboot blank machines into a **k3s** cluster in one command — under **UEFI Secure Boot with keys I mint myself**. My own PK/KEK/db sign the whole `shim → GRUB → kernel` chain: DHCP → UEFI HTTP Boot → autoinstall → Ansible → k3s. |
-| **[EKS GitOps Platform](https://github.com/Beem0807/eks-gitops-platform)** · [case study ↗](https://nabeem.com/projects/eks-gitops-platform) | A production-style Amazon **EKS** platform — Terraform + ArgoCD App-of-Apps + Karpenter + full observability, backup, and Kyverno policy across ~30 components, all reconciled from one repo. |
+| **[LLM Inference Platform](https://github.com/Beem0807/llm-inference-platform)** · [case study ↗](https://nabeem.com/projects/llm-inference-platform) | **Disaggregated LLM serving** on the EKS platform — **NVIDIA Dynamo** and **SGLang** with prefill and decode on separate Karpenter GPU pools, each TP=2 across nodes with gang scheduling, the KV cache tiered from GPU to host RAM to a shared **Mooncake** store with KV-aware routing, and weights streamed from S3. |
 | **[MLOps Platform](https://github.com/Beem0807/mlops-platform)** · [case study ↗](https://nabeem.com/projects/mlops-platform) | An end-to-end **MLOps platform** built on top of the EKS platform — **DVC**-versioned datasets, **Kubeflow** training pipelines, an **MLflow** registry, **KServe** serving behind TLS, and **Evidently** drift detection wired into Prometheus alerts and Grafana dashboards. |
-| **[Namespace Bootstrap Operator](https://github.com/Beem0807/namespace-bootstrap-operator)** · [case study ↗](https://nabeem.com/projects/namespace-bootstrap-operator) | A Kubernetes **operator** that turns one `NamespaceProfile` resource into a governed namespace — **ResourceQuota, LimitRange, NetworkPolicies and Pod Security** labels — then keeps it that way, correcting drift on a watch event or refusing it outright at admission. Go, Kubebuilder, CEL, server-side apply. |
+| **[EKS GitOps Platform](https://github.com/Beem0807/eks-gitops-platform)** · [case study ↗](https://nabeem.com/projects/eks-gitops-platform) | A production-style Amazon **EKS** platform — Terraform + ArgoCD App-of-Apps + Karpenter + full observability, backup, and Kyverno policy across ~30 components, all reconciled from one repo. |
 | **[Reach](https://github.com/Beem0807/reach)** · [case study ↗](https://nabeem.com/projects/reach) | Give AI agents **policy-controlled** access to every machine you own — without SSH, VPNs, or open ports. Go, MCP, zero-trust, approval workflows. |
+| **[Namespace Bootstrap Operator](https://github.com/Beem0807/namespace-bootstrap-operator)** · [case study ↗](https://nabeem.com/projects/namespace-bootstrap-operator) | A Kubernetes **operator** that turns one `NamespaceProfile` resource into a governed namespace — **ResourceQuota, LimitRange, NetworkPolicies and Pod Security** labels — then keeps it that way, correcting drift on a watch event or refusing it outright at admission. Go, Kubebuilder, CEL, server-side apply. |
+| **[Bare Metal K8s](https://github.com/Beem0807/bare-metal-k8s)** · [case study ↗](https://nabeem.com/projects/bare-metal-k8s) | Netboot blank machines into a **k3s** cluster in one command — under **UEFI Secure Boot with keys I mint myself**. My own PK/KEK/db sign the whole `shim → GRUB → kernel` chain: DHCP → UEFI HTTP Boot → autoinstall → Ansible → k3s. |
 
 ## `ls skills/`
 
@@ -86,6 +83,8 @@ The tooling I reach for to build, secure, and operate systems at scale.
 ![Mooncake](https://img.shields.io/badge/Mooncake-111111)
 ![NVIDIA Dynamo](https://img.shields.io/badge/NVIDIA%20Dynamo-76B900?logo=nvidia&logoColor=white)
 ![MIG](https://img.shields.io/badge/MIG-76B900?logo=nvidia&logoColor=white)
+![NVIDIA GPU Operator](https://img.shields.io/badge/GPU%20Operator-76B900?logo=nvidia&logoColor=white)
+![KAI Scheduler](https://img.shields.io/badge/KAI%20Scheduler-76B900?logo=nvidia&logoColor=white)
 ![Kueue](https://img.shields.io/badge/Kueue-326CE5)
 ![Volcano](https://img.shields.io/badge/Volcano-EB301A)
 
