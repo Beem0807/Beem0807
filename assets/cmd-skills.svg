@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="38" viewBox="0 0 256 38" role="img" aria-label="ls skills/">
+<title>ls skills/</title>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;font-size:14px;fill:#c9d1d9;white-space:pre}
+.p{fill:#3fb950;font-weight:600}.h{fill:#8b949e;font-size:12px}
+</style>
+<rect x="0.5" y="0.5" width="255" height="37" rx="8" fill="#0d1117" stroke="#30363d"/>
+<defs><clipPath id="c0"><rect x="148.9" y="9" width="0" height="22"><animate attributeName="width" from="0" to="86.3" begin="0.80s" dur="0.55s" fill="freeze"/></rect></clipPath></defs>
+<text x="14" y="25" class="p" opacity="0">nabeem@infra:~$ <set attributeName="opacity" to="1" begin="0.00s" fill="freeze"/></text>
+<text x="148.9" y="25" clip-path="url(#c0)">ls skills/</text>
+<rect x="235.2" y="12" width="8" height="16" fill="#c9d1d9" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1s" begin="1.45s" repeatCount="3"/></rect>
+</svg>
